@@ -1,5 +1,5 @@
 {
-    "name" : "ftrrtf/rollbar-notifier",
+    "name" : "devalto/rollbar-notifier",
     "description" : "Monitors errors and exceptions and reports them to Rollbar",
     "keywords" : ["logging", "debugging", "monitoring", "errors", "exceptions"],
     "type" : "library",
