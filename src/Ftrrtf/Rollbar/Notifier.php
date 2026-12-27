@@ -133,7 +133,7 @@ class Notifier
 
     public function reportPhpError($errorLevel, $errorMessage, $errorFile, $errorLine)
     {
-        if (error_reporting() === 0 && !$this->options['report_suppressed']) {
+        if ($this->isSilenced($errorLevel) && !$this->options['report_suppressed']) {
 
             // ignore
             return false;
@@ -151,6 +151,24 @@ class Notifier
                 // swallow
             }
         }
+    }
+
+    /**
+     * Tells if the code hides the error with the "@" operator.
+     *
+     * Inside "@", error_reporting() is 0 before PHP 8. Since PHP 8, it keeps the
+     * fatal levels, which "@" no longer hides.
+     *
+     * @param int $errorLevel
+     *
+     * @return bool
+     */
+    private function isSilenced($errorLevel)
+    {
+        $fatalLevels = E_ERROR | E_PARSE | E_CORE_ERROR | E_COMPILE_ERROR | E_USER_ERROR | E_RECOVERABLE_ERROR;
+        $reportedLevels = error_reporting();
+
+        return ($reportedLevels & ~$fatalLevels) === 0 && ($reportedLevels & $errorLevel) === 0;
     }
 
     /**
